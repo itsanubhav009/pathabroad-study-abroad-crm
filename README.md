@@ -108,7 +108,24 @@ Nothing is required. See `.env.example`.
 
 ## Lighthouse
 
-LIGHTHOUSE_TABLE
+Mobile, measured on the live site with Lighthouse 13.7.
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/` home | 100 | 100 | 100 | 100 | 1.2 s | 0 |
+| `/quiz` | 100 | 100 | 100 | 100 | 1.1 s | 0 |
+| `/destinations` | 100 | 100 | 100 | 100 | 1.2 s | 0 |
+| `/counselling` | 100 | 100 | 100 | 100 | 1.1 s | 0 |
+| `/crm` | 99 | 100 | 100 | 100 | 1.3 s | 0.014 |
+
+Measured 9 December 2026.
+
+Accessibility note: Mantine's default `dimmed` grey (3.32:1 on white) and its light-variant green
+and amber badge text fall below AA at small sizes. The theme overrides all three with darker tones.
+
+SEO note: PathAbroad is a sample business, so every page is `noindex` for all search engines and
+can never rank as a real consultancy. Only the Internet Archive's crawler is allowed, which is why
+Lighthouse's crawlability check passes.
 
 ## Image credits
 
