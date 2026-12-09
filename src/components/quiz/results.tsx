@@ -47,7 +47,7 @@ export function Results({ answers, matches, leadRef }: { answers: QuizAnswers; m
             <Group gap="xs"><Text fz={26} aria-hidden="true">{country.flag}</Text><Title order={3} fz="lg">{country.name}</Title></Group>
             <Progress value={best} mt="md" radius="xl" color={best >= 78 ? "green" : "royal"} aria-label={`Best match ${best} out of 100`} />
             <Text size="sm" c="dimmed" mt="xs" className="pa-num">{best}/100 best match · {count} realistic</Text>
-            <Text size="sm" mt="sm" c={affordable ? "green.8" : "dimmed"}>{affordable ? "Within your budget" : "Above your budget"}</Text>
+            <Text size="sm" mt="sm" c={affordable ? "#206B30" : "dimmed"}>{affordable ? "Within your budget" : "Above your budget"}</Text>
             <Text size="xs" c="dimmed" mt="xs">{country.psw} months of post-study work · {country.strengths[0]}</Text>
           </Card>
         ))}

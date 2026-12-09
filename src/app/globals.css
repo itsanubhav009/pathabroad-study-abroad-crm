@@ -15,6 +15,16 @@
   --pa-wash-sun: #FFF8E7;
 }
 
+/*
+ * Mantine's default "dimmed" grey is 3.32:1 on white and its light-variant green is 3.81:1
+ * on the matching tint, both under AA. These override them with darker tones (5.9:1 and 5.7:1).
+ */
+:root {
+  --mantine-color-dimmed: #5B6478;
+  --mantine-color-green-light-color: #206B30;
+  --mantine-color-teal-light-color: #0F6B63;
+}
+
 html, body { padding: 0; margin: 0; }
 body { background: #fff; color: var(--pa-ink); }
 
