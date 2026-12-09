@@ -7,7 +7,8 @@ import { createTheme, type MantineColorsTuple } from "@mantine/core"
  * Royal blue leads, sunny yellow is the accent, white carries the page.
  */
 const royal: MantineColorsTuple = ["#eef1ff", "#dde2fb", "#b7c1f5", "#8f9df0", "#6e80eb", "#5a6ee9", "#4f64e8", "#4054cf", "#3749ba", "#2747f5"]
-const sunny: MantineColorsTuple = ["#fff9e6", "#fff1cc", "#ffe39b", "#ffd465", "#ffc83d", "#ffc124", "#ffbd15", "#e3a700", "#ca9400", "#af7f00"]
+/** Shade 9 is the light-variant text colour, so it is dark enough to pass AA on the shade-1 tint. */
+const sunny: MantineColorsTuple = ["#fff9e6", "#fff1cc", "#ffe39b", "#ffd465", "#ffc83d", "#ffc124", "#ffbd15", "#e3a700", "#ca9400", "#7A5812"]
 
 export const theme = createTheme({
   primaryColor: "royal",
