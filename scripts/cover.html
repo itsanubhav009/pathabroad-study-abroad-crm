@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>PathAbroad cover</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=block" rel="stylesheet" />
+<style>
+  :root { --royal: #2747F5; --sunny: #FFC83D; --ink: #0E1430; --ink-soft: #4A5270; --line: #E3E7F5; --wash: #F5F7FF; --wash-sun: #FFF8E7; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 100%; height: 100%; }
+  body { background: #fff; color: var(--ink); font-family: Outfit, sans-serif; overflow: hidden; position: relative; }
+  .wash { position: absolute; inset: 0; background: radial-gradient(760px 430px at 10% -8%, #E7ECFF 0%, transparent 62%), radial-gradient(640px 380px at 94% 10%, var(--wash-sun) 0%, transparent 58%); }
+  .browser { position: absolute; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 1px 2px rgba(14,20,48,.06), 0 44px 90px -42px rgba(14,20,48,.45); }
+  .browser .bar { height: 32px; background: var(--wash); display: flex; align-items: center; gap: 6px; padding: 0 14px; border-bottom: 1px solid var(--line); }
+  .browser .bar i { width: 9px; height: 9px; border-radius: 50%; background: #C9D2F0; display: block; }
+  .browser .bar span { margin-left: 12px; font-size: 11px; color: var(--ink-soft); }
+  .browser img { display: block; width: 100%; }
+  .phone { position: absolute; padding: 10px; border-radius: 44px; background: var(--ink); box-shadow: 0 46px 90px -36px rgba(14,20,48,.6); container-type: inline-size; }
+  .phone .scr { border-radius: 35px; overflow: hidden; background: #fff; }
+  .phone .status { height: 11cqw; display: flex; align-items: center; justify-content: space-between; padding: 1cqw 8cqw 0 9cqw; font: 600 4cqw Outfit; background: #fff; }
+  .phone img { display: block; width: 100%; }
+  .pill { display: inline-flex; align-items: center; gap: 9px; padding: 9px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-weight: 500; font-size: 15px; }
+  .pill b { width: 7px; height: 7px; border-radius: 50%; background: var(--royal); display: block; }
+  .mark { display: flex; align-items: center; gap: 11px; }
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--royal); }
+</style>
+</head>
+<body>
+<script>
+const q = new URLSearchParams(location.search)
+const mode = q.get("mode") || "cover"
+const S = (n) => `../screenshots/${n}.png`
+const mark = (s = 42, light = false) => `<div class="mark">
+  <svg width="${s}" height="${s}" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="${light ? "#fff" : "#2747F5"}"/><path d="M8 29c4.5 0 8-2.4 11-7.2S25.5 13 29 11" fill="none" stroke="${light ? "#2747F5" : "#fff"}" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 5"/><circle cx="28.5" cy="11.5" r="4.5" fill="#FFC83D"/><circle cx="8" cy="29" r="2.6" fill="${light ? "#2747F5" : "#fff"}"/></svg>
+  <div style="font-size:${s * 0.62}px;font-weight:700;letter-spacing:-.02em;color:${light ? "#fff" : "#0E1430"}">Path<span style="color:${light ? "#FFC83D" : "#2747F5"}">Abroad</span></div></div>`
+const browser = (img, style, h, url = "pathabroad-study-abroad-crm.vercel.app") => `<div class="browser" style="${style}"><div class="bar"><i></i><i></i><i></i><span>${url}</span></div><div style="height:${h}px;overflow:hidden"><img src="${S(img)}"></div></div>`
+const phone = (img, style, h) => `<div class="phone" style="${style}"><div class="scr"><div class="status"><span>9:41</span><span>●●●</span></div><div style="height:${h}px;overflow:hidden"><img src="${S(img)}"></div></div></div>`
+const head = (code, title, sub) => `
+  <div class="wash" style="height:380px;bottom:auto"></div>
+  <div style="position:absolute;left:96px;top:66px;right:96px">
+    <div style="display:flex;justify-content:space-between;align-items:center">${mark(38)}<p class="eyebrow">${code} · booleanworks.com</p></div>
+    <h1 style="font-size:58px;font-weight:600;line-height:1.05;letter-spacing:-.03em;margin-top:32px;max-width:1300px">${title}</h1>
+    <p style="font-size:21px;line-height:1.45;margin-top:12px;color:var(--ink-soft);max-width:1180px">${sub}</p>
+  </div>`
+let html = ""
+if (mode === "cover") {
+  html = `<div class="wash"></div>
+  <div style="position:absolute;left:84px;top:84px;width:520px">
+    ${mark(46)}
+    <p class="eyebrow" style="margin-top:58px">Study-abroad lead capture &amp; CRM</p>
+    <h1 style="font-size:66px;font-weight:600;line-height:1.03;letter-spacing:-.035em;margin-top:18px">Find out where you <span style="color:var(--royal)">actually</span> get in.</h1>
+    <p style="font-size:20px;line-height:1.55;margin-top:24px;color:var(--ink-soft)">An eligibility quiz that doubles as a lead form, results that show their working, and a counsellor CRM with a drag-and-drop pipeline.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:30px">
+      <span class="pill"><b></b>Eligibility quiz</span><span class="pill"><b></b>Transparent matching</span><span class="pill"><b></b>Kanban pipeline</span><span class="pill"><b></b>Source report</span>
+    </div>
+  </div>
+  ${browser("desktop-home", "left:660px;top:84px;width:858px", 520)}
+  ${browser("desktop-crm-kanban", "left:742px;top:656px;width:776px", 460)}
+  ${phone("mobile-quiz-results", "left:552px;top:556px;width:252px", 510)}`
+} else if (mode === "fiverr" || mode === "og") {
+  const og = mode === "og"
+  html = `<div class="wash"></div>
+  <div style="position:absolute;left:56px;top:${og ? 58 : 74}px;width:${og ? 420 : 460}px">
+    ${mark(og ? 36 : 40)}
+    <p class="eyebrow" style="margin-top:${og ? 40 : 54}px;font-size:12px">Study-abroad lead capture &amp; CRM</p>
+    <h1 style="font-size:${og ? 46 : 52}px;font-weight:600;line-height:1.05;letter-spacing:-.03em;margin-top:14px">Find out where you <span style="color:var(--royal)">actually</span> get in.</h1>
+    <p style="font-size:${og ? 17 : 18}px;line-height:1.5;margin-top:16px;color:var(--ink-soft)">Eligibility quiz, transparent matching and a counsellor CRM.</p>
+  </div>
+  ${browser("desktop-quiz-results", `left:${og ? 500 : 540}px;top:${og ? 58 : 72}px;width:${og ? 660 : 712}px`, og ? 410 : 466)}
+  ${phone("mobile-crm", `left:${og ? 965 : 1038}px;top:${og ? 250 : 298}px;width:${og ? 190 : 208}px`, og ? 330 : 400)}`
+} else if (mode === "dribbble") {
+  html = `<div style="position:absolute;inset:0;background:var(--ink)"></div>
+  <div style="position:absolute;inset:0;background:radial-gradient(900px 600px at 80% 6%, rgba(39,71,245,.45), transparent)"></div>
+  ${browser("desktop-quiz-reasoning", "left:70px;top:84px;width:930px", 572)}
+  ${browser("desktop-crm-report", "left:186px;top:644px;width:876px", 488)}
+  ${phone("mobile-quiz-marks", "left:1104px;top:84px;width:392px", 700)}
+  <div style="position:absolute;left:1104px;top:946px">${mark(46, true)}</div>`
+} else if (mode === "frame") {
+  html = `${head(q.get("code"), q.get("title"), q.get("sub"))}
+  <div style="position:absolute;left:0;right:0;bottom:0;height:636px;background:var(--wash)"></div>
+  ${browser(q.get("shot"), "left:96px;top:326px;width:1408px", 834)}`
+} else if (mode === "phones") {
+  const shots = q.get("shots").split(",")
+  html = `${head(q.get("code"), q.get("title"), q.get("sub"))}
+  <div style="position:absolute;left:0;right:0;bottom:0;height:636px;background:var(--wash)"></div>
+  ${shots.map((s, i) => phone(s, `left:${150 + i * 460}px;top:${i === 1 ? 316 : 356}px;width:380px`, 760)).join("")}`
+}
+document.body.innerHTML = html
+</script>
+</body>
+</html>
